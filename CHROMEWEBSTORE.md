@@ -82,7 +82,7 @@ Glimmer presents one carefully formatted item at a time from the sources you cho
 
 Save items you want to revisit, optionally sync compact favorite previews across Chrome devices, and use Chrome's supported on-device language APIs to translate headlines. Glimmer has no ads, no browsing-history tracking, and no Glimmer account or backend.
 
-Usage analytics is on by default and can be disabled in Sources. While enabled, Glimmer sends pseudonymous usage events to PostHog in the United States: which entrance you used, which source was shown, and which setting changed and which theme was selected. It does not send page addresses, titles, notes, or browsing history. You can turn it off at any time.
+Usage analytics is on by default and can be disabled in Sources. While enabled, Glimmer sends pseudonymous usage events to PostHog in the United States: which entrance you used, which source was shown, opened or added to favorites, and which setting changed and which theme was selected. It does not send page addresses, titles, notes, or browsing history. You can turn it off at any time.
 
 Glimmer is open source:
 https://github.com/covee-studio/glimmer
@@ -170,7 +170,7 @@ Select the categories that exist in the current dashboard and accurately describ
 
 If the dashboard does not offer a separate “User-generated content” category, do not invent one or select an unrelated category. The privacy policy explains that Memos notes, Hypothesis quotations/annotation text, and WeRead highlights/thoughts may contain user-generated content.
 
-- User activity — enabled by default, unless the user turns off Usage analytics. Pseudonymous events record install or update, new-tab versus toolbar entry, the content source that was shown (an enum), one activity marker per local day, and the key of a changed setting and selected theme when applicable. Not collected: URLs, domains, page titles, article titles or text, notes, tokens, or browsing history. Processor: PostHog, Inc. in the United States.
+- User activity — enabled by default, unless the user turns off Usage analytics. Pseudonymous events record install or update, new-tab versus toolbar entry, the content source shown, opened or added to favorites (an enum), one activity marker per local day, and the key of a changed setting and selected theme when applicable. Not collected: URLs, domains, page titles, article titles or text, notes, tokens, or browsing history. Processor: PostHog, Inc. in the United States.
 
 Do not select health information, financial or payment information, personal communications, location, or web history.
 
