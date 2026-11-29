@@ -156,6 +156,7 @@ export function buildCaptureBody(args: {
         $lib: 'glimmer-http',
         // Ask PostHog not to retain the request IP. Null is a PostHog sentinel, not content.
         $ip: null as null,
+        $geoip_disable: true,
       },
     })),
   }

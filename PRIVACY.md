@@ -65,7 +65,7 @@ Each event includes the product name (`glimmer`), the extension version, and a b
 - active on a local calendar day, at most once that day, with no extra fields;
 - a setting changed, as a key only: `source_enabled`, `source_disabled`, `language`, `theme`, `sync_favorites`, or `analytics_consent`. Source toggles also include the source name from the list above; theme changes include the selected theme name.
 
-The extension does not send URLs, domains, page titles, article titles, article text, notes, highlights, search queries, API tokens, source credentials, or browsing history. It asks PostHog not to store the IP address of the request.
+The extension does not send URLs, domains, page titles, article titles, article text, notes, highlights, search queries, API tokens, source credentials, or browsing history. It asks PostHog not to store the IP address of the request or derive location from it.
 
 Install and update events are sent while the switch is on, including by default on a fresh installation.
 

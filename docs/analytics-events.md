@@ -15,7 +15,7 @@ Every accepted event includes:
 | `browser` | `chrome`, `edge`, `opera`, `brave`, `chromium`, or `other` |
 | distinct id | random UUID stored locally, not an account |
 
-`$ip` is set to `null` so PostHog is asked not to store the request IP. The client does not set `$current_url`, cookies, autocapture, session replay, surveys, or feature flags.
+`$ip` is set to `null` and `$geoip_disable` is set to `true` to prevent IP storage and location enrichment. The client does not set `$current_url`, cookies, autocapture, session replay, surveys, or feature flags.
 
 ## Events
 

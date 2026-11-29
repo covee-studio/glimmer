@@ -109,6 +109,7 @@ it('sends allowlisted events with super properties and no content fields', async
     expect(event.properties.app_version).toBe('2.3.1')
     expect(event.properties.browser).toBe('chrome')
     expect(event.properties.$ip).toBeNull()
+    expect(event.properties.$geoip_disable).toBe(true)
     expect(event.distinct_id).toMatch(/^[0-9a-f-]{36}$/i)
   }
   expect(events[0]?.properties.source).toBe('hackernews')
