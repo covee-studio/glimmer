@@ -115,6 +115,7 @@ export const wikipediaAdapter: SourceAdapter = {
   description: "Random articles from the world's largest encyclopedia.",
   color: "#3b82f6",
   logoSrc: "/source-icons/wikipedia.png",
+  fallbackToCachedDataOnError: true,
 
   async fetch(config?: FetchConfig): Promise<DiscoveryItem[]> {
     const deadline = new AbortController()
