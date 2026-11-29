@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import '../components/zen/theme-scenes.css'
 import '../components/zen/nature-scenes.css'
 import '../components/zen/seasonal-scenes.css'
+import { WindowTheme, WindowPreview } from '../components/zen/WindowTheme'
 import { WavesTheme, WavesPreview } from '../components/zen/WavesTheme'
 import { MistTheme, MistPreview } from '../components/zen/MistTheme'
 import { ConstellationTheme, ConstellationPreview } from '../components/zen/ConstellationTheme'
@@ -62,6 +63,7 @@ export interface ZenTheme {
 }
 
 export const ZEN_THEMES: ZenTheme[] = [
+  { id: 'window', name: 'Dapple', surface: 'linear-gradient(145deg, #e8e7df 0%, #e2e1d8 100%)', Preview: WindowPreview, Backdrop: WindowTheme },
   {
     id: 'waves',
     name: 'Waves',
