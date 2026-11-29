@@ -196,7 +196,11 @@ export function ZenContent({ item, dark }: { item: DiscoveryItem; dark: boolean 
     : linkedTextBlock
 
   return (
-    <article className="reading-content text-center flex flex-col items-center w-full" style={bodyScroll ? { maxHeight: 'calc(100dvh - 12rem)' } : undefined} data-source={item.source} data-content-kind={contentKind} data-primary-kind={primaryKind ?? "title"}>
+    <article onClickCapture={(event) => {
+      if (event.target instanceof Element && event.target.closest('a[href]')) void track('content_clicked', { source: item.source })
+    }} onAuxClickCapture={(event) => {
+      if (event.button === 1 && event.target instanceof Element && event.target.closest('a[href]')) void track('content_clicked', { source: item.source })
+    }} className="reading-content text-center flex flex-col items-center w-full" style={bodyScroll ? { maxHeight: 'calc(100dvh - 12rem)' } : undefined} data-source={item.source} data-content-kind={contentKind} data-primary-kind={primaryKind ?? "title"}>
       {hasImage && (
         linkProps ? (
           <a {...linkProps} className="hover:opacity-80 transition-opacity mb-8">
@@ -777,7 +781,7 @@ export function ZenMode({ isOpen, feedKey, anchorKey, items, initialIndex, onNea
         }`}>
           <button
             type="button"
-            onClick={() => toggleLike(item)}
+            onClick={() => toggleLike(item, true)}
             aria-label={liked ? 'Unlike' : 'Like'}
             aria-pressed={liked}
             className={`w-9 h-9 inline-flex items-center justify-center rounded-full transition-colors ${

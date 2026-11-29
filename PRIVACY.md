@@ -61,6 +61,7 @@ Each event includes the product name (`glimmer`), the extension version, and a b
 - extension updated, together with the previous version number;
 - entry opened, as `newtab` or `action` (the toolbar icon);
 - content shown, as a source name only: `wikipedia`, `hackernews`, `memos`, `hypothesis`, or `weread`;
+- content opened or added to favorites, with the source name only;
 - active on a local calendar day, at most once that day, with no extra fields;
 - a setting changed, as a key only: `source_enabled`, `source_disabled`, `language`, `theme`, `sync_favorites`, or `analytics_consent`. Source toggles also include the source name from the list above; theme changes include the selected theme name.
 

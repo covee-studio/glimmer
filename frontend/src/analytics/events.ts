@@ -23,6 +23,8 @@ export const EVENT_NAMES = [
   'extension_updated',
   'entry_opened',
   'content_shown',
+  'content_clicked',
+  'content_favorited',
   'active_day',
   'settings_changed',
 ] as const
@@ -83,6 +85,11 @@ export function sanitizeEvent(event: string, properties?: Record<string, unknown
     case 'entry_opened':
       if (!isEnum(input.entry, ENTRY_IDS)) return null
       return { event, properties: { entry: input.entry } }
+    case 'content_clicked':
+    case 'content_favorited':
+      if (Object.keys(input).some(key => key !== 'source')) return null
+      if (!isEnum(input.source, SOURCE_IDS)) return null
+      return { event, properties: { source: input.source } }
     case 'content_shown':
       if (!isEnum(input.source, SOURCE_IDS)) return null
       return { event, properties: { source: input.source } }

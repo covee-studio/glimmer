@@ -56,7 +56,7 @@ function migrateStoredItem(item: unknown): DiscoveryItem | null {
 interface LikedArticlesContextType {
   likedArticles: DiscoveryItem[]
   recentArticles: RecentArticle[]
-  toggleLike: (item: DiscoveryItem) => void
+  toggleLike: (item: DiscoveryItem, reportFavorite?: boolean) => void
   isLiked: (item: DiscoveryItem) => boolean
   rememberRecent: (item: DiscoveryItem) => void
   clearRecent: () => void
@@ -193,20 +193,23 @@ export function LikedArticlesProvider({ children }: { children: ReactNode }) {
     return () => { cancelled = true }
   }, [syncAvailable, persistLocal])
 
-  const toggleLike = (item: DiscoveryItem) => {
+  const toggleLike = (item: DiscoveryItem, reportFavorite = false) => {
     if (!hydrated) return
+    let added = false
     void updateLocalFavorites(records => {
       const existing = records.get(item.id)
       const updatedAt = Math.max(Date.now(), (existing?.updatedAt ?? 0) + 1)
       const next = new Map(records)
       if (existing && !existing.deleted) next.set(item.id, { id: item.id, updatedAt, deleted: true })
       else {
+        added = true
         setShowHeart(true)
         setTimeout(() => setShowHeart(false), 800)
         next.set(item.id, { id: item.id, item, updatedAt })
       }
       return next
     }, recordsRef.current).then(records => {
+      if (added && reportFavorite) void track('content_favorited', { source: item.source })
       applyLocal(records)
       queueSyncWrite()
     }).catch(() => setSyncStatus('error'))

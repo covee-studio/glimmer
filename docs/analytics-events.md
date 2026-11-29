@@ -25,6 +25,8 @@ Every accepted event includes:
 | `extension_updated` | `runtime.onInstalled` reason `update`, and only if consent is already on | `previous_version` (numeric version) |
 | `entry_opened` | new-tab document start | `entry`: `newtab` or `action` |
 | `content_shown` | first successful reading item in that new-tab document | `source`: `wikipedia`, `hackernews`, `memos`, `hypothesis`, or `weread` |
+| `content_clicked` | open the current reading item or its discussion | `source` only |
+| `content_favorited` | add the current reading item to favorites | `source` only |
 | `active_day` | first consented activity of the local calendar day | none |
 | `settings_changed` | user changes a setting while consent is on | `setting`: `source_enabled`, `source_disabled`, `language`, `theme`, `sync_favorites`, or `analytics_consent`. Source toggles also send `source_id`; theme selection sends the allowlisted `theme_id` |
 
@@ -50,3 +52,5 @@ The extension does not send an uninstall event or open a feedback page.
 8. Turn consent off. Confirm the queue is dropped and later actions send nothing.
 9. With consent already on, reload the extension and confirm `extension_updated` includes `previous_version`. A fresh install with the default on switch sends `extension_installed`.
 10. Uninstall and confirm no uninstall event is sent.
+
+For manual verification, open an original or discussion link and add a favorite; confirm the corresponding event has only the source enum. Removing a favorite, sharing, copying, navigating, and actions while analytics is off must not produce these events. `content_shown` counts only the first item per tab, so it is not an impression denominator for all subsequent interactions.

@@ -309,3 +309,19 @@ it('enables statistics by default and preserves explicit opt-out', async () => {
   await track('entry_opened', { entry: 'newtab' })
   expect(fetchMock).not.toHaveBeenCalled()
 })
+
+it('accepts only source for reading interaction events', async () => {
+  const { sanitizeEvent } = await import('../src/analytics/events')
+  for (const event of ['content_clicked', 'content_favorited']) {
+    expect(sanitizeEvent(event, { source: 'wikipedia' })).toEqual({ event, properties: { source: 'wikipedia' } })
+    expect(sanitizeEvent(event, { source: 'invalid' })).toBeNull()
+    expect(sanitizeEvent(event, { source: 'wikipedia', id: '123' })).toBeNull()
+    expect(sanitizeEvent(event, { source: 'wikipedia', url: 'https://example.com' })).toBeNull()
+  }
+  const { track, flush, setAnalyticsConsent } = await load()
+  await setAnalyticsConsent(false)
+  await track('content_clicked', { source: 'wikipedia' })
+  await track('content_favorited', { source: 'wikipedia' })
+  await flush()
+  expect(fetchMock).not.toHaveBeenCalled()
+})
