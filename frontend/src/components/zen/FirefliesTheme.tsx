@@ -48,13 +48,13 @@ function makeFireflies(count: number): Firefly[] {
     )
     const opacity = times.map((time) => {
       const pulse = 0.5 + 0.5 * Math.sin(brightnessPhase + Math.PI * 4 * time)
-      return 0.12 + pulse * 0.54
+      return 0.35 + pulse * 0.65
     })
 
     return {
       left: 4 + random() * 92,
-      top: 68 + random() * 24,
-      size: 2.2 + random() * 2.6,
+      top: 48 + random() * 44,
+      size: 3.6 + random() * 3.2,
       dur: 16 + random() * 10,
       delay: -random() * 10,
       x,
@@ -106,7 +106,7 @@ function GrassTuft({ tuft }: { tuft: Tuft }) {
 
 /** 萤火虫 —— 夏夜草丛间，点点暖光沿各自连续的小范围轨迹游荡、自然明灭。 */
 export function FirefliesTheme() {
-  const flies = useMemo(() => makeFireflies(14), [])
+  const flies = useMemo(() => makeFireflies(24), [])
   const tufts = useMemo<Tuft[]>(
     () => {
       const random = sceneRandom(623)
@@ -167,8 +167,8 @@ export function FirefliesTheme() {
               top: `${fly.top}%`,
               width: fly.size,
               height: fly.size,
-              background: 'rgba(255,226,140,0.95)',
-              boxShadow: '0 0 5px 1.5px rgba(255,220,120,0.42)',
+              background: 'rgba(255,238,170,1)',
+              boxShadow: '0 0 9px 3px rgba(255,214,100,0.75), 0 0 22px 8px rgba(255,200,80,0.28)',
             }}
 
           />

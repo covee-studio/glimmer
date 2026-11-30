@@ -2,11 +2,11 @@ import { useEffect, useRef } from "react"
 import { waveY } from "./sceneGeometry"
 
 const LAYERS = [
-  { color: "#d9e4de", speed: 0.34, amplitude: 0.080, phase: 0.2, baseY: 0.18, frequency: 1.15, direction: 1 },
-  { color: "#c5d4cc", speed: 0.27, amplitude: 0.096, phase: 1.4, baseY: 0.35, frequency: 1.05, direction: -1 },
-  { color: "#afc1b8", speed: 0.22, amplitude: 0.105, phase: 2.7, baseY: 0.52, frequency: 0.92, direction: 1 },
-  { color: "#98aca2", speed: 0.17, amplitude: 0.092, phase: 4.0, baseY: 0.68, frequency: 1.08, direction: -1 },
-  { color: "#81968c", speed: 0.13, amplitude: 0.078, phase: 5.2, baseY: 0.82, frequency: 0.86, direction: 1 },
+  { color: "#d6e6df", speed: 0.38, amplitude: 0.105, phase: 0.2, baseY: 0.16, frequency: 1.5, direction: 1 },
+  { color: "#bcd5ca", speed: 0.30, amplitude: 0.120, phase: 1.4, baseY: 0.33, frequency: 1.35, direction: -1 },
+  { color: "#9fc0b3", speed: 0.25, amplitude: 0.130, phase: 2.7, baseY: 0.50, frequency: 1.25, direction: 1 },
+  { color: "#80a597", speed: 0.19, amplitude: 0.115, phase: 4.0, baseY: 0.67, frequency: 1.4, direction: -1 },
+  { color: "#628a7b", speed: 0.15, amplitude: 0.095, phase: 5.2, baseY: 0.83, frequency: 1.2, direction: 1 },
 ] as const
 
 function drawWaves(ctx: CanvasRenderingContext2D, width: number, height: number, elapsed: number) {
@@ -24,6 +24,16 @@ function drawWaves(ctx: CanvasRenderingContext2D, width: number, height: number,
     ctx.closePath()
     ctx.fillStyle = layer.color
     ctx.fill()
+    // A pale crest line gives each swell an edge, so the layers read as water.
+    ctx.beginPath()
+    for (let x = 0; x <= width + step; x += step) {
+      const y = waveY(layer, x / width, height, elapsed, spatialScale, reliefScale)
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y)
+    }
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.7)"
+    ctx.lineWidth = 1.6
+    ctx.lineJoin = "round"
+    ctx.stroke()
   }
 }
 

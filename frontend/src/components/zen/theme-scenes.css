@@ -11,25 +11,25 @@
 .auto-preview-sage { fill: #cbdcd3; opacity: .78; }
 .auto-preview-light { fill: #fffdf7; opacity: .72; }
 
-.waves-scene { background: radial-gradient(ellipse at 50% 8%, #fffdfa 0%, transparent 64%), linear-gradient(180deg, #f8f7f3 0%, #f1f2ed 100%); }
+.waves-scene { background: radial-gradient(ellipse at 50% 8%, #fbfffd 0%, transparent 64%), linear-gradient(180deg, #eef6f3 0%, #e3eee9 100%); }
 .waves-light { position: absolute; top: -34%; left: 50%; width: min(900px, 94vw); aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle, #fffdfde6 0%, transparent 64%); opacity: .55; }
-.waves-canvas { position: absolute; left: 0; right: 0; bottom: 0; display: block; width: 100%; height: clamp(190px, 29vh, 260px); opacity: .9; }
+.waves-canvas { position: absolute; left: 0; right: 0; bottom: 0; display: block; width: 100%; height: clamp(200px, 31vh, 300px); opacity: .95; }
 .waves-preview-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.mountains-scene { background: radial-gradient(ellipse at 56% 20%, #fbf8ee 0%, transparent 68%), linear-gradient(#f1ede1, #e2e7db); }
-.mountain-landscape { position: absolute; bottom: 0; width: 100%; height: clamp(270px, 49vh, 560px); }
+.mountains-scene { background: radial-gradient(ellipse at 56% 18%, #fff6e4 0%, transparent 66%), linear-gradient(#f6e9d4, #e9e1cd); }
+.mountain-landscape { position: absolute; bottom: 0; width: 100%; height: clamp(300px, 56vh, 620px); }
 .mountain-mist { position: absolute; width: 125%; left: -12%; background: radial-gradient(ellipse, #f3f3e8b0, #edf0e45c 40%, transparent 72%); filter: blur(12px); }
 .mountain-mist-far { height: 12vh; bottom: 12vh; animation: mountain-mist 28s ease-in-out infinite alternate; }
 .mountain-mist-near { height: 8vh; bottom: 4vh; opacity: .55; animation: mountain-mist 22s -11s ease-in-out infinite alternate-reverse; }
 .mountain-flock { position: absolute; left: 0; width: 120px; height: 64px; color: #5a7368; }
 .mountain-flock svg { position: absolute; overflow: visible; }
-.mountain-flock-main { top: 11%; opacity: .74; animation: mountain-flight 84s -30s linear infinite; }
-.mountain-flock-far { top: 7%; color: #7d9288; opacity: .42; animation: mountain-flight-far 120s -88s linear infinite; }
+.mountain-flock-main { top: 8%; opacity: .74; animation: mountain-flight 84s -30s linear infinite; }
+.mountain-flock-far { top: 4.5%; color: #7d9288; opacity: .42; animation: mountain-flight-far 120s -88s linear infinite; }
 .mountain-wing { transform-origin:16px 11px; animation:mountain-wing var(--wing-duration) var(--wing-delay) ease-in-out infinite; }
 .mountain-wing-right { animation-name:mountain-wing-right; }
 @keyframes mountain-mist { from { transform: translateX(-7%) scaleY(.8); opacity: .45; } to { transform: translateX(7%) scaleY(1.2); opacity: .8; } }
-@keyframes mountain-flight { 0% { transform: translate(-190px, 26px) scale(var(--flock-scale, 1)); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), -46px) scale(var(--flock-scale, 1)); opacity: 0; } }
-@keyframes mountain-flight-far { 0% { transform: translate(-190px, 14px) scale(var(--flock-scale)); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), -22px) scale(var(--flock-scale)); opacity: 0; } }
+@keyframes mountain-flight { 0% { transform: translate(-190px, 8px) scale(var(--flock-scale, 1)); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), -8px) scale(var(--flock-scale, 1)); opacity: 0; } }
+@keyframes mountain-flight-far { 0% { transform: translate(-190px, 5px) scale(var(--flock-scale)); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), -5px) scale(var(--flock-scale)); opacity: 0; } }
 @keyframes mountain-wing { 0%, 36%, 100% { transform:rotate(0deg) scaleY(.78); } 9%, 27% { transform:rotate(-9deg) scaleY(-.45); } 18% { transform:rotate(3deg) scaleY(1); } }
 @keyframes mountain-wing-right { 0%, 36%, 100% { transform:rotate(0deg) scaleY(.78); } 9%, 27% { transform:rotate(7deg) scaleY(-.4); } 18% { transform:rotate(-2deg) scaleY(1); } }
 .theme-preview .mountain-landscape { width: 100%; left: 0; height: 100%; }
@@ -129,9 +129,10 @@
 @keyframes vessel-wake { 0%, 100% { opacity: .25; transform: scaleX(.9); } 50% { opacity: .7; transform: scaleX(1.06); } }
 
 @media (max-width: 640px) {
-  .waves-canvas { height: clamp(220px, 31svh, 280px); }
-  .mountain-landscape { width: 170%; left: -35%; height: 36vh; }
-  .mountain-flock { top: 12%; }
+  .waves-canvas { height: clamp(210px, 28svh, 270px); }
+  .mountain-landscape { width: 170%; left: -35%; height: 42vh; }
+  .mountain-flock-main { top: 24px; --flock-scale: .42; opacity: .5; }
+  .mountain-flock-far { display: none; }
   .bamboo-grove { width: 190px; }
   .bamboo-grove-near { left: -82px; opacity: .65; }
   .bamboo-grove-far { right: -90px; }
@@ -142,7 +143,8 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-scene *, .ocean-vessel * { animation: none !important; }
   .snow-track { top: calc(var(--flake-opacity) * 90%); }
-  .mountain-flock { left: 12%; }
+  .mountain-flock-main { left: 18%; }
+  .mountain-flock-far { left: 52%; }
   .bamboo-rain { display: none; }
   .scene-meteor { opacity: 0; }
 }
@@ -185,7 +187,7 @@
 }
 
 /* Dapple: a single canopy, one breeze, a neutral wall. */
-.window-scene { background: linear-gradient(145deg, #e8e7df 0%, #e2e1d8 100%); }
+.window-scene { background: linear-gradient(145deg, #e8e7ec 0%, #dfdee6 100%); }
 .window-daylight { position:absolute; inset:0; background:radial-gradient(ellipse 80% 105% at 94% 10%, #fff9e6c4, transparent 78%); animation:window-daylight 12s -.5s ease-in-out infinite; }
 .window-light { position:absolute; inset:0; width:100%; height:100%; }
 .window-canopy { transform-origin:1440px 0; animation:window-breeze 12s -.5s ease-in-out infinite; }
@@ -193,13 +195,53 @@
 .window-twig { transform-origin:0 0; animation:window-twig 12s -.5s ease-in-out infinite; }
 .window-twig-1 { animation-delay:0s; }
 .window-twig-2 { animation-delay:-.9s; }
-.window-reading-light { position:absolute; inset:0; background:radial-gradient(ellipse 33% 36% at 46% 50%, #e7e6de99, transparent 100%); }
+.window-reading-light { position:absolute; inset:0; background:radial-gradient(ellipse 33% 36% at 46% 50%, #e6e5ec99, transparent 100%); }
 @keyframes window-breeze { 0%,100% { transform:rotate(-1.2deg) translate(-5px,0); } 48% { transform:rotate(1.8deg) translate(9px,5px); } 76% { transform:rotate(.5deg) translate(3px,1px); } }
 @keyframes window-breeze-far { 0%,100% { transform:translate(90px,-140px) rotate(-.7deg); } 48% { transform:translate(105px,-134px) rotate(1.1deg); } 76% { transform:translate(96px,-138px) rotate(.3deg); } }
 @keyframes window-twig { 0%,100% { transform:rotate(-1deg); } 48% { transform:rotate(1.7deg); } 76% { transform:rotate(.2deg); } }
 @keyframes window-daylight { 0%,100% { opacity:.7; } 48% { opacity:1; } 76% { opacity:.86; } }
 @media(max-width:640px) {
-  .window-light { opacity:.9; mask-image:linear-gradient(#000 0%, #0006 24%, #0002 42%, #0005 65%, #000 82%); }
-  .window-reading-light { background:radial-gradient(ellipse 100% 35% at 40% 46%, #e7e6de66, transparent); }
+  .window-light { opacity:.85; mask-image:linear-gradient(#000 0%, #0003 20%, #0001 45%, #0002 66%, #0006 92%); -webkit-mask-image:linear-gradient(#000 0%, #0003 20%, #0001 45%, #0002 66%, #0006 92%); }
+  .window-reading-light { background:radial-gradient(ellipse 100% 35% at 40% 46%, #e6e5ec66, transparent); }
 }
 
+
+/* Moon: ink-blue night with one still reflection. */
+.moon-scene { background: linear-gradient(180deg, #0b111d 0%, #131b2c 52%, #0e1523 66%); }
+.moon-stars i { position: absolute; border-radius: 50%; background: #e9eef7; animation: moon-twinkle ease-in-out infinite alternate; }
+.moon-halo { position: absolute; width: min(560px, 62vw); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle closest-side, #e8e3cf33 0%, #c9cfdc14 45%, transparent 100%); }
+.moon-disc { position: absolute; width: clamp(64px, 9vmin, 112px); height: clamp(64px, 9vmin, 112px); transform: translate(-50%, -50%); filter: drop-shadow(0 0 22px #efe9d444); }
+.moon-cloud { position: absolute; left: -20%; top: 19%; width: 70%; height: 7%; border-radius: 50%; background: radial-gradient(ellipse, #b9c3d714, transparent 70%); filter: blur(16px); animation: moon-cloud 140s linear infinite alternate; }
+.moon-water { position: absolute; left: 0; right: 0; bottom: 0; height: 21%; background: linear-gradient(180deg, #0d1422 0%, #0a0f1a 100%); }
+.moon-horizon { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #8a97b52e 30%, #aab4cf47 74%, transparent); }
+.moon-sheen { position: absolute; top: 0; width: min(300px, 34vw); height: 100%; transform: translateX(-50%); background: radial-gradient(ellipse 50% 90% at 50% 0%, #d8d6c926, transparent 82%); }
+.moon-glint { position: absolute; height: 1.5px; border-radius: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #f1ecda 28%, #f1ecda 72%, transparent); animation: moon-glint ease-in-out infinite alternate; }
+@keyframes moon-twinkle { from { transform: scale(1); filter: brightness(.7); } to { transform: scale(1.25); filter: brightness(1.2); } }
+@keyframes moon-cloud { from { transform: translateX(-4%); } to { transform: translateX(46%); } }
+@keyframes moon-glint { from { transform: translateX(calc(-50% - var(--glint-drift))); } to { transform: translateX(calc(-50% + var(--glint-drift))); } }
+@media (prefers-reduced-motion: reduce) { .moon-scene * { animation: none !important; } }
+
+/* Contours: survey-map linework on cool paper, faded toward the reading column. */
+.contours-scene { background: radial-gradient(ellipse at 50% 0%, #f7fbfd 0%, transparent 70%), linear-gradient(180deg, #e9f0f4 0%, #dde6ec 100%); }
+.contours-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 46%, transparent 0%, transparent 66%, #000 100%);
+  mask-image: radial-gradient(ellipse 52% 44% at 50% 46%, transparent 0%, transparent 66%, #000 100%); }
+@media (max-width: 640px) {
+  .contours-canvas { -webkit-mask-image: radial-gradient(ellipse 80% 40% at 50% 46%, transparent 0%, transparent 56%, #000 100%); mask-image: radial-gradient(ellipse 80% 40% at 50% 46%, transparent 0%, transparent 56%, #000 100%); }
+}
+
+.theme-preview .contours-canvas { -webkit-mask-image: none; mask-image: none; }
+.theme-preview .moon-disc { width: 17%; height: auto; aspect-ratio: 1; }
+.theme-preview .moon-halo { width: 60%; }
+@media (max-width: 640px) {
+  /* Keep the moon in the header band so it never sits behind the quote. */
+  .moon-halo, .moon-disc { left: 40% !important; top: 25px !important; }
+  .moon-halo { width: 150px; }
+  .moon-disc { width: 34px; height: 34px; }
+  .moon-sheen, .moon-glint { left: 40% !important; }
+}
+
+/* Sakura: on a phone the reading column is full width, so the branch shrinks into the top-left corner. */
+@media (max-width: 640px) {
+  .sakura-branch { top: -4px !important; left: -14px !important; scale: .4; opacity: .85; }
+}

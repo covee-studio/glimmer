@@ -2,6 +2,8 @@ import { createElement, Fragment } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import { sceneRandom, snowParticles, starParticles, waveY } from '../src/components/zen/sceneGeometry'
+import { ContoursTheme } from '../src/components/zen/ContoursTheme'
+import { MoonTheme } from '../src/components/zen/MoonTheme'
 import { MountainsTheme, MountainsPreview } from '../src/components/zen/MountainsTheme'
 import { RainbowTheme, RainbowPreview } from '../src/components/zen/RainbowTheme'
 import { SnowTheme } from '../src/components/zen/SnowTheme'
@@ -107,7 +109,9 @@ it('keeps particle layouts stable across repeated mounts', () => {
 })
 
 it('keeps the saved rainbow identity when presenting the After rain redesign', () => {
-  expect(ZEN_THEMES).toHaveLength(16)
+  expect(ZEN_THEMES).toHaveLength(18)
+  expect(ZEN_THEMES[0].id).toBe('window')
+  expect(ZEN_THEMES.map(theme => theme.id)).toEqual(expect.arrayContaining(['contours', 'moon']))
   expect(ZEN_THEMES.find(theme => theme.id === 'window')?.name).toBe('Dapple')
   expect(ZEN_THEMES.find(theme => theme.id === 'rainbow')?.name).toBe('After rain')
   expect(new Set(ZEN_THEMES.map(theme => theme.id)).size).toBe(ZEN_THEMES.length)
@@ -164,4 +168,16 @@ it('uses the registered opaque surface for refined scenes and their thumbnails',
       expect(html).toContain(`style="background:${theme.surface}"`)
     }
   }
+})
+
+it('renders every theme backdrop and preview without errors or NaN', () => {
+  for (const theme of ZEN_THEMES) {
+    for (const Component of [theme.Backdrop, theme.Preview].filter((c): c is NonNullable<typeof c> => Boolean(c))) {
+      const html = renderToStaticMarkup(createElement(Component))
+      expect(html.length).toBeGreaterThan(20)
+      expect(html).not.toMatch(/NaN|Infinity|undefined/)
+    }
+  }
+  expect(renderToStaticMarkup(createElement(MoonTheme))).toContain('moon-disc')
+  expect(renderToStaticMarkup(createElement(ContoursTheme))).toContain('contours-canvas')
 })

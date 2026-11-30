@@ -1,7 +1,7 @@
 /* Source palettes, geometry and timings from the Magic Patterns reference.
    CSS motion shares Glimmer's hidden-page pause and reduced-motion rules. */
 .firefly-grass { animation: glimmer-firefly-grass 5s ease-in-out infinite; }
-.firefly-light { opacity: .5; animation: glimmer-firefly-flight 12s linear infinite; }
+.firefly-light { opacity: 1; animation: glimmer-firefly-flight 12s linear infinite; }
 @keyframes glimmer-firefly-grass { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(var(--grass-angle)); } }
 @keyframes glimmer-firefly-flight {
   0.000000% { transform: translate(var(--fly-x0), var(--fly-y0)); opacity: var(--fly-o0); }

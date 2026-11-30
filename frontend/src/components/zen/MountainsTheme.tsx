@@ -2,6 +2,7 @@ import { useId, type CSSProperties } from 'react'
 
 // Broad wooded shoulders, not rocky sawtooth peaks. Shared with the thumbnail.
 const RIDGES = [
+  'M-40 236C50 214 110 168 178 156S290 176 352 154S466 104 538 122S640 168 722 146S842 96 922 116S1042 166 1122 146S1202 124 1240 134V460H-40Z',
   'M-40 293C45 295 91 266 139 249S207 201 257 214S323 257 391 250S467 228 523 250S611 282 679 254S761 208 817 213S890 243 951 248S1070 270 1124 253S1196 230 1240 241V460H-40Z',
   'M-40 340C34 327 92 310 135 278S184 244 217 261S263 300 316 315C385 342 432 321 480 308S563 307 627 329C709 351 742 302 788 277S846 242 879 258S932 305 979 313S1084 290 1126 304S1205 329 1240 316V460H-40Z',
   'M-40 383C29 371 66 328 105 310S162 291 193 309S240 352 284 365C354 386 399 367 451 374S546 403 601 382C664 361 689 328 727 332S791 376 849 383C918 391 964 344 1008 347S1083 380 1137 371S1205 356 1240 373V460H-40Z',
@@ -11,9 +12,9 @@ const RIDGES = [
 function MountainLandscape() {
   const id = useId().replace(/:/g, '')
   return <svg viewBox="0 0 1200 460" preserveAspectRatio="none" className="mountain-landscape">
-    <defs>{['#b7c5be', '#92aaa0', '#648578', '#45675d'].map((color, i) => (
+    <defs>{['#c9d6d0', '#b7c5be', '#92aaa0', '#648578', '#45675d'].map((color, i) => (
       <linearGradient key={color} id={`${id}-ridge-${i}`} x2="0" y2="1">
-        <stop stopColor={color} /><stop offset="1" stopColor={['#e2e5d9', '#d0d9cd', '#a3b8aa', '#819d8d'][i]} />
+        <stop stopColor={color} /><stop offset="1" stopColor={['#ebeade', '#e2e5d9', '#d0d9cd', '#a3b8aa', '#819d8d'][i]} />
       </linearGradient>
     ))}</defs>
     {RIDGES.map((d, i) => <path key={d} d={d} fill={`url(#${id}-ridge-${i})`} />)}

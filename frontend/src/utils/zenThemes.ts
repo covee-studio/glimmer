@@ -4,6 +4,8 @@ import '../components/zen/theme-scenes.css'
 import '../components/zen/nature-scenes.css'
 import '../components/zen/seasonal-scenes.css'
 import { WindowTheme, WindowPreview } from '../components/zen/WindowTheme'
+import { ContoursTheme, ContoursPreview } from '../components/zen/ContoursTheme'
+import { MoonTheme, MoonPreview } from '../components/zen/MoonTheme'
 import { WavesTheme, WavesPreview } from '../components/zen/WavesTheme'
 import { MistTheme, MistPreview } from '../components/zen/MistTheme'
 import { ConstellationTheme, ConstellationPreview } from '../components/zen/ConstellationTheme'
@@ -63,13 +65,20 @@ export interface ZenTheme {
 }
 
 export const ZEN_THEMES: ZenTheme[] = [
-  { id: 'window', name: 'Dapple', surface: 'linear-gradient(145deg, #e8e7df 0%, #e2e1d8 100%)', Preview: WindowPreview, Backdrop: WindowTheme },
+  { id: 'window', name: 'Dapple', surface: 'linear-gradient(145deg, #e8e7ec 0%, #dfdee6 100%)', Preview: WindowPreview, Backdrop: WindowTheme },
   {
     id: 'waves',
     name: 'Waves',
-    surface: 'linear-gradient(180deg, #f8f7f4 0%, #f3f2ee 55%, #ecebe7 100%)',
+    surface: 'linear-gradient(180deg, #eef6f3 0%, #e9f2ee 55%, #e3eee9 100%)',
     Preview: WavesPreview,
     Backdrop: WavesTheme,
+  },
+  {
+    id: 'contours',
+    name: 'Contours',
+    surface: 'linear-gradient(180deg, #e9f0f4 0%, #dde6ec 100%)',
+    Preview: ContoursPreview,
+    Backdrop: ContoursTheme,
   },
   {
     id: 'paper',
@@ -116,7 +125,7 @@ export const ZEN_THEMES: ZenTheme[] = [
   {
     id: 'mountains',
     name: 'Mountains',
-    surface: 'linear-gradient(180deg, #f3ede0 0%, #e9e1cf 100%)',
+    surface: 'linear-gradient(180deg, #f6e9d4 0%, #e9e1cd 100%)',
     Preview: MountainsPreview,
     Backdrop: MountainsTheme,
   },
@@ -147,6 +156,14 @@ export const ZEN_THEMES: ZenTheme[] = [
     surface: 'linear-gradient(180deg, #e8edf1 0%, #eef1f3 100%)',
     Preview: SnowPreview,
     Backdrop: SnowTheme,
+  },
+  {
+    id: 'moon',
+    name: 'Moon',
+    surface: 'linear-gradient(180deg, #0b111d 0%, #131b2c 52%, #0e1523 66%)',
+    Preview: MoonPreview,
+    Backdrop: MoonTheme,
+    dark: true,
   },
   {
     id: 'constellation',
