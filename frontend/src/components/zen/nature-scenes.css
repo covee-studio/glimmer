@@ -28,13 +28,16 @@
 /* A soft, quiet center shared only by the three particle themes. */
 .reading-safe-particles {
   position: absolute; inset: 0;
-  mask-image: radial-gradient(ellipse 46% 36% at 50% 47%, transparent 0%, transparent 70%, #000 100%);
-  -webkit-mask-image: radial-gradient(ellipse 46% 36% at 50% 47%, transparent 0%, transparent 70%, #000 100%);
+  mask-image: radial-gradient(ellipse 46% 44% at 50% 47%, transparent 0%, transparent 70%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 47%, transparent 0%, transparent 70%, #000 100%);
 }
+/* On phones the reading column is nearly full width and sits high (about 7-40%
+   of the height), so the quiet zone follows the text block instead of the
+   viewport center: particles fade out over the text and stay visible below it. */
 @media (max-width: 640px) {
   .reading-safe-particles {
-    mask-image: radial-gradient(ellipse 70% 38% at 50% 47%, transparent 0%, transparent 72%, #000 100%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 38% at 50% 47%, transparent 0%, transparent 72%, #000 100%);
+    mask-image: radial-gradient(ellipse 110% 56% at 50% 26%, transparent 0%, transparent 68%, #000 96%);
+    -webkit-mask-image: radial-gradient(ellipse 110% 56% at 50% 26%, transparent 0%, transparent 68%, #000 96%);
   }
 }
 
