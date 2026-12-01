@@ -44,7 +44,7 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, t: n
         case 10: seg(top, right); seg(left, bottom); break
       }
     }
-    ctx.strokeStyle = index ? 'rgba(52, 86, 104, .62)' : 'rgba(70, 104, 122, .34)'
+    ctx.strokeStyle = index ? 'rgba(120, 90, 55, .68)' : 'rgba(139, 109, 70, .42)'
     ctx.lineWidth = (index ? 1.5 : 1) * unit
     ctx.stroke()
   }

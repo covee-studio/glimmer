@@ -2,9 +2,9 @@
 const KEYFRAMES = [
   { hour: 0, name: 'night', horizonStart: 76, glowHeight: 35, glowOpacity: .1, skyLight: .15, sky: ['#8fa7c6', '#bbcee3', '#dbe5f1', '#c5d7e9'] },
   { hour: 5, name: 'dawn', horizonStart: 62, glowHeight: 70, glowOpacity: .45, skyLight: .7, sky: ['#cbd9ed', '#e3e7f0', '#f6e9e2', '#f3d9c2'] },
-  { hour: 8, name: 'morning', horizonStart: 70, glowHeight: 85, glowOpacity: .2, skyLight: .9, sky: ['#c9e0ef', '#dfedf5', '#f2f7fa', '#deedf5'] },
-  { hour: 12, name: 'noon', horizonStart: 72, glowHeight: 85, glowOpacity: .15, skyLight: 1, sky: ['#b9d9ee', '#d9ecf7', '#eef7fc', '#d9edf7'] },
-  { hour: 15, name: 'afternoon', horizonStart: 74, glowHeight: 60, glowOpacity: .25, skyLight: .7, sky: ['#cddfea', '#e5eef4', '#f7f6f1', '#eae9df'] },
+  { hour: 8, name: 'morning', horizonStart: 70, glowHeight: 85, glowOpacity: .2, skyLight: .9, sky: ['#c6dfee', '#e2eef5', '#f7f6f0', '#e9efe6'] },
+  { hour: 12, name: 'noon', horizonStart: 72, glowHeight: 85, glowOpacity: .15, skyLight: 1, sky: ['#b4d5ec', '#deeff8', '#f6f8f3', '#e7f1e9'] },
+  { hour: 15, name: 'afternoon', horizonStart: 74, glowHeight: 60, glowOpacity: .25, skyLight: .7, sky: ['#cbdfe8', '#e8eff2', '#faf5ea', '#f1e9d5'] },
   { hour: 18, name: 'dusk', horizonStart: 85, glowHeight: 23, glowOpacity: .65, skyLight: .15, sky: ['#879fbd', '#c4cce0', '#e9cbd0', '#efb487'] },
   { hour: 21, name: 'evening', horizonStart: 80, glowHeight: 28, glowOpacity: .15, skyLight: .2, sky: ['#bdcce3', '#d5dfed', '#e9e9f2', '#e5dce8'] },
   { hour: 24, name: 'night', horizonStart: 76, glowHeight: 35, glowOpacity: .1, skyLight: .15, sky: ['#8fa7c6', '#bbcee3', '#dbe5f1', '#c5d7e9'] },

@@ -30,10 +30,10 @@ function ClearingClouds() {
 // without turning into a decorative spectrum.
 function RainbowArc() {
   const id = useId().replace(/:/g, '')
-  const bands = ['#e88a8a', '#eec27f', '#e7dd8d', '#9ccfa0', '#8fb8dd', '#b3a4d8']
+  const bands = ['#e07878', '#eeb96e', '#e3d67f', '#8fca96', '#7fadd8', '#a897d4']
   return <svg className="after-rain-arc" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
     <defs>
-      <filter id={`${id}-arc-soft`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2" /></filter>
+      <filter id={`${id}-arc-soft`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6" /></filter>
       <linearGradient id={`${id}-arc-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="270">
         <stop offset="0" stopColor="white" /><stop offset=".55" stopColor="white" stopOpacity=".6" /><stop offset="1" stopColor="white" stopOpacity="0" />
       </linearGradient>
@@ -41,9 +41,9 @@ function RainbowArc() {
     </defs>
     {/* Kept in the top-right clearing, clear of the reading column and the header,
         fading out toward the horizon so it reads as sky, not a sticker. */}
-    <g filter={`url(#${id}-arc-soft)`} fill="none" opacity=".3" mask={`url(#${id}-arc-mask)`}>
+    <g filter={`url(#${id}-arc-soft)`} fill="none" opacity=".55" mask={`url(#${id}-arc-mask)`}>
       {bands.map((color, i) => (
-        <path key={color} d="M745 230 A 85 85 0 0 1 915 230" stroke={color} strokeWidth="4" transform={`translate(0 ${i * 4.5})`} />
+        <path key={color} d="M745 230 A 85 85 0 0 1 915 230" stroke={color} strokeWidth="5" transform={`translate(0 ${i * 4.5})`} />
       ))}
     </g>
   </svg>

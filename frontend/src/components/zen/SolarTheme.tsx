@@ -26,6 +26,7 @@ export function SolarArtwork({ light, preview = false }: { light: SolarLight; pr
     data-solar-phase={light.name}
     style={{ background: solarBackground(light), '--solar-horizon': light.sky[3], '--solar-glow-height': `${light.glowHeight}%`, '--solar-glow-opacity': light.glowOpacity, '--solar-sky-light': light.skyLight } as CSSProperties}>
     <div className="solar-sky-light" />
+    <div className="solar-sun" />
     <div className="solar-horizon" />
   </div>
 }

@@ -8,7 +8,7 @@ function MistVolume({ foreground = false }: { foreground?: boolean }) {
     viewBox="0 0 1440 700" preserveAspectRatio="none">
     <defs>
       <linearGradient id={`${id}-body`} x1="0" y1="0" x2=".25" y2="1">
-        <stop stopColor={foreground ? '#ffffff' : '#789bb8'} stopOpacity={foreground ? '.94' : '.62'} />
+        <stop stopColor={foreground ? '#ffffff' : '#6c92b2'} stopOpacity={foreground ? '.94' : '.74'} />
         <stop offset=".48" stopColor={foreground ? '#d9e8f3' : '#b4cddd'} stopOpacity=".78" />
         <stop offset="1" stopColor={foreground ? '#89aac2' : '#eaf2f7'} stopOpacity={foreground ? ".3" : ".12"} />
       </linearGradient>

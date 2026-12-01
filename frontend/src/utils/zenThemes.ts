@@ -76,15 +76,15 @@ export const ZEN_THEMES: ZenTheme[] = [
   {
     id: 'contours',
     name: 'Contours',
-    surface: 'linear-gradient(180deg, #e9f0f4 0%, #dde6ec 100%)',
+    surface: 'linear-gradient(180deg, #f4eee1 0%, #ebe3d1 100%)',
     Preview: ContoursPreview,
     Backdrop: ContoursTheme,
   },
   {
     id: 'paper',
     name: 'Paper',
-    surface: '#faf8f3',
-    swatch: '#f6f1e7',
+    surface: '#f6efe0',
+    swatch: '#eee4cc',
     Backdrop: PaperTheme,
   },
   {
@@ -97,7 +97,7 @@ export const ZEN_THEMES: ZenTheme[] = [
   {
     id: 'solar',
     name: 'Solar',
-    surface: 'linear-gradient(180deg, #c9def4 0%, #f2f7f6 72%, #dce9ed 100%)',
+    surface: 'linear-gradient(180deg, #c2dcef 0%, #f4f6ee 72%, #e6ecdf 100%)',
     Preview: SolarPreview,
     Backdrop: SolarTheme,
   },
