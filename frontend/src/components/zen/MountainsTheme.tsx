@@ -20,24 +20,25 @@ function MountainLandscape() {
   </svg>
 }
 
-// An uneven, loose formation; each bird beats briefly, then glides.
-const FLOCK = [
-  { x: 62, y: 15, size: 20, delay: -1.4, duration: 3.8, opacity: .78 },
-  { x: 36, y: 27, size: 17, delay: -2.3, duration: 4.2, opacity: .64 },
-  { x: 9, y: 39, size: 14, delay: -.5, duration: 3.6, opacity: .48 },
-  { x: 40, y: 4, size: 15, delay: -3.1, duration: 4.5, opacity: .56 },
-  { x: 13, y: -5, size: 12, delay: -1.9, duration: 4.1, opacity: .38 },
+/** Wild geese hold a shallow V: a leader, then pairs trailing back and
+ *  slightly off the line, never quite symmetrical. */
+const FORMATION = [
+  { x: 0, y: 0, size: 24 },
+  { x: -30, y: -13, size: 22 }, { x: -28, y: 15, size: 22 },
+  { x: -61, y: -25, size: 20 }, { x: -58, y: 29, size: 21 },
+  { x: -93, y: -39, size: 19 }, { x: -88, y: 44, size: 19 },
+  { x: -122, y: -50, size: 17 },
 ]
 
-function Birds() {
-  return <div className="mountain-flock" style={{ animationDelay: '-7s' }}>{FLOCK.map((bird, i) => (
-    <svg key={i} viewBox="0 0 32 20" style={{ left: bird.x, top: bird.y, width: bird.size, height: bird.size * .625, opacity: bird.opacity,
-      '--wing-delay': `${bird.delay}s`, '--wing-duration': `${bird.duration}s`,
+function Geese({ className, scale = 1 }: { className: string; scale?: number }) {
+  return <div className={`mountain-flock ${className}`} style={{ '--flock-scale': scale } as CSSProperties}>{FORMATION.map((bird, i) => (
+    <svg key={i} viewBox="0 0 32 20" style={{ left: bird.x, top: bird.y, width: bird.size, height: bird.size * .625,
+      '--wing-delay': `${-((i * 0.83) % 4.4)}s`, '--wing-duration': `${4.2 + (i % 3) * .35}s`,
     } as CSSProperties}>
-      <g fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+      <g fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round">
         <path className="mountain-wing mountain-wing-left" d="M16 11C12 7 7 6 2 7C7 7 12 10 16 11" />
         <path className="mountain-wing mountain-wing-right" d="M16 11C20 6 25 4 30 5C25 6 20 9 16 11" />
-        <path d="M15.1 10.5L17.6 11.2" strokeWidth="1.5" />
+        <path d="M15.1 10.5L17.6 11.2" strokeWidth="1.6" />
       </g>
     </svg>
   ))}</div>
@@ -45,7 +46,7 @@ function Birds() {
 
 export function MountainsTheme() {
   return <div aria-hidden className="theme-scene mountains-scene">
-    <MountainLandscape /><div className="mountain-mist mountain-mist-far" /><div className="mountain-mist mountain-mist-near" /><Birds />
+    <MountainLandscape /><div className="mountain-mist mountain-mist-far" /><div className="mountain-mist mountain-mist-near" /><Geese className="mountain-flock-main" /><Geese className="mountain-flock-far" scale={.56} />
   </div>
 }
 

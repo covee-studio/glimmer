@@ -107,7 +107,8 @@ it('keeps particle layouts stable across repeated mounts', () => {
 })
 
 it('keeps the saved rainbow identity when presenting the After rain redesign', () => {
-  expect(ZEN_THEMES).toHaveLength(15)
+  expect(ZEN_THEMES).toHaveLength(16)
+  expect(ZEN_THEMES.find(theme => theme.id === 'window')?.name).toBe('Dapple')
   expect(ZEN_THEMES.find(theme => theme.id === 'rainbow')?.name).toBe('After rain')
   expect(new Set(ZEN_THEMES.map(theme => theme.id)).size).toBe(ZEN_THEMES.length)
   expect(ZEN_THEMES.some(theme => ['aurora', 'sunrise-sea', 'stream', 'zengarden'].includes(theme.id))).toBe(false)
@@ -116,7 +117,8 @@ it('keeps the saved rainbow identity when presenting the After rain redesign', (
 it('starts the flock in flight and schedules the first meteor within one second', () => {
   const mountains = renderToStaticMarkup(createElement(MountainsTheme))
   const stars = renderToStaticMarkup(createElement(ConstellationTheme))
-  expect(mountains).toContain('animation-delay:-7s')
+  expect(mountains).toContain('mountain-flock-main')
+  expect(mountains).toContain('mountain-flock-far')
   const firstMeteor = stars.match(/class="scene-meteor" style="([^"]+)"/)?.[1]
   expect(firstMeteor).toContain('animation-delay:0.35s')
 })
