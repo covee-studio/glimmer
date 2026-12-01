@@ -63,6 +63,7 @@
 .theme-preview .mist-sunbeam { filter:blur(2px); }
 
 .after-rain-clouds { position:absolute; inset:0; width:100%; height:100%; }
+.after-rain-arc { position:absolute; inset:0; width:100%; height:100%; }
 .after-rain-cloud-far { animation:clearing-cloud-far 48s -14s ease-in-out infinite alternate; }
 .after-rain-cloud-near { animation:clearing-cloud-near 58s -26s ease-in-out infinite alternate; }
 .after-rain-daylight { position:absolute; inset:0; background:radial-gradient(ellipse 36% 45% at 83% 4%, #fffdf2d9, transparent 78%); }
@@ -77,9 +78,9 @@
 .water-light-one { left: -20%; top: -8%; animation: water-light 18s ease-in-out infinite alternate; }
 .water-light-two { right: -22%; bottom: -12%; animation: water-light 22s -8s ease-in-out infinite alternate-reverse; }
 .ripple-pool { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.water-ring { position: absolute; inset: 0; border: 1px solid #7c9fa655; border-top-color: #ffffff90; border-bottom-color: #577f8855; border-radius: 50%; box-shadow: 0 1px 2px #577f8818, inset 0 1px 1px #fff9; opacity: .4; transform: scale(.6); animation: water-expand var(--ripple-duration) cubic-bezier(.16,.5,.45,1) infinite; }
+.water-ring { position: absolute; inset: 0; border: 1.5px solid #6b94a077; border-top-color: #ffffffa8; border-bottom-color: #4e747e66; border-radius: 50%; box-shadow: 0 1px 2px #4e747e26, inset 0 1px 1px #fffb; opacity: .55; transform: scale(.6); animation: water-expand var(--ripple-duration) cubic-bezier(.16,.5,.45,1) infinite; }
 .water-drop { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: water-drop var(--ripple-duration) var(--ripple-delay) linear infinite; }
-@keyframes water-expand { 0% { transform: scale(.025); opacity: 0; } 8% { opacity: .72; } 48% { opacity: .38; } 82% { opacity: .1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes water-expand { 0% { transform: scale(.025); opacity: 0; } 8% { opacity: .85; } 48% { opacity: .5; } 82% { opacity: .16; } 100% { transform: scale(1); opacity: 0; } }
 @keyframes water-drop { 0%, 9% { opacity: .8; transform: scale(1); } 20%, 100% { opacity: 0; transform: scale(0); } }
 @keyframes water-light { from { transform: translateX(-10%) skewX(-12deg); } to { transform: translateX(10%) skewX(12deg); } }
 .ripples-preview-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }

@@ -61,9 +61,9 @@ function MapleLeaf({
         {/* 中央最长裂片 */}
         <path d={MAIN_LOBE} fill={`url(#${id})`} />
         {/* 细主脉，强化"叶"的识别度 */}
-        <line x1="0" y1="0" x2="0" y2="-42" stroke={deep} strokeWidth={0.8} opacity={0.35} />
-        <line x1="0" y1="0" x2="-14" y2="-30" stroke={deep} strokeWidth={0.6} opacity={0.3} />
-        <line x1="0" y1="0" x2="14" y2="-30" stroke={deep} strokeWidth={0.6} opacity={0.3} />
+        <line x1="0" y1="0" x2="0" y2="-42" stroke={deep} strokeWidth={0.9} opacity={0.5} />
+        <line x1="0" y1="0" x2="-14" y2="-30" stroke={deep} strokeWidth={0.7} opacity={0.45} />
+        <line x1="0" y1="0" x2="14" y2="-30" stroke={deep} strokeWidth={0.7} opacity={0.45} />
       </g>
     </svg>
   )
@@ -87,7 +87,7 @@ function makeLeaves(count: number, near: boolean): Leaf[] {
     const dur = near ? 23 + random() * 9 : 30 + random() * 12
     return {
       left: random() < 0.5 ? 8 + random() * 18 : 74 + random() * 18,
-      size: near ? 38 + random() * 20 : 18 + random() * 12,
+      size: near ? 46 + random() * 22 : 24 + random() * 14,
       dur,
       delay: -random() * dur,
       tone: Math.floor(random() * LEAF_TONES.length),

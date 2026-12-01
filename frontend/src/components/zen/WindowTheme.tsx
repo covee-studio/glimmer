@@ -5,9 +5,9 @@ import { sceneRandom } from './sceneGeometry'
 // Leaves attach to their twigs rather than floating as independent particles.
 const LEAF = 'M0 0C13 -17 41 -19 58 -3C45 15 16 18 0 0Z'
 const TWIGS = [
-  { x: 1470, y: -30, angle: 151, length: 680, leaves: 7, scale: 1.15 },
-  { x: 1520, y: 130, angle: 124, length: 600, leaves: 6, scale: .94 },
-  { x: 1510, y: 590, angle: 168, length: 490, leaves: 5, scale: 1.04 },
+  { x: 1470, y: -30, angle: 151, length: 560, leaves: 6, scale: 1.15 },
+  { x: 1520, y: 130, angle: 124, length: 520, leaves: 6, scale: .94 },
+  { x: 1510, y: 590, angle: 168, length: 460, leaves: 5, scale: 1.04 },
 ]
 
 function Twig({ length, leaves, scale }: { length: number; leaves: number; scale: number }) {
@@ -37,15 +37,28 @@ function WindowScene() {
     <div className="window-daylight" />
     <svg className="window-light" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
       <defs>
-        <filter id={`${id}-soft`} x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="5.5" /></filter>
+        <filter id={`${id}-soft`} x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3.5" /></filter>
+        <filter id={`${id}-crisp`} x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1.1" /></filter>
         <filter id={`${id}-distant`} x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="11" /></filter>
         <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="0">
           <stop offset=".35" stopColor="white" stopOpacity="0" /><stop offset=".67" stopColor="white" stopOpacity=".65" /><stop offset="1" stopColor="white" />
         </linearGradient>
+        <linearGradient id={`${id}-edge-crisp`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset=".56" stopColor="white" stopOpacity="0" /><stop offset=".82" stopColor="white" />
+        </linearGradient>
         <mask id={`${id}-mask`}><rect width="1440" height="900" fill={`url(#${id}-edge)`} /></mask>
+        <mask id={`${id}-mask-crisp`}><rect width="1440" height="900" fill={`url(#${id}-edge-crisp)`} /></mask>
       </defs>
-      <g mask={`url(#${id}-mask)`} fill="currentColor" color="#65685b">
-        <g className="window-canopy" filter={`url(#${id}-soft)`} opacity=".24">
+      <g mask={`url(#${id}-mask)`} fill="currentColor" color="#5f6252">
+        <g className="window-canopy" filter={`url(#${id}-soft)`} opacity=".26">
+          {TWIGS.map((b, i) => <g key={i} transform={`translate(${b.x} ${b.y}) rotate(${b.angle})`}>
+            <g className={`window-twig window-twig-${i}`}><Twig {...b} /></g>
+          </g>)}
+        </g>
+        {/* A sharper pass over the same canopy so leaf and twig edges read as
+            foliage rather than a single blurred decal. Masked to the outer wall
+            so the reading column keeps only the soft shadow. */}
+        <g className="window-canopy" filter={`url(#${id}-crisp)`} opacity=".3" mask={`url(#${id}-mask-crisp)`}>
           {TWIGS.map((b, i) => <g key={i} transform={`translate(${b.x} ${b.y}) rotate(${b.angle})`}>
             <g className={`window-twig window-twig-${i}`}><Twig {...b} /></g>
           </g>)}

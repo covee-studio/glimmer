@@ -26,9 +26,32 @@ function ClearingClouds() {
   </svg>
 }
 
+// A faint arc in the clearing sky, so the theme keeps a recognizable anchor
+// without turning into a decorative spectrum.
+function RainbowArc() {
+  const id = useId().replace(/:/g, '')
+  const bands = ['#e88a8a', '#eec27f', '#e7dd8d', '#9ccfa0', '#8fb8dd', '#b3a4d8']
+  return <svg className="after-rain-arc" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id={`${id}-arc-soft`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2" /></filter>
+      <linearGradient id={`${id}-arc-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="270">
+        <stop offset="0" stopColor="white" /><stop offset=".55" stopColor="white" stopOpacity=".6" /><stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+      <mask id={`${id}-arc-mask`}><rect width="1200" height="800" fill={`url(#${id}-arc-fade)`} /></mask>
+    </defs>
+    {/* Kept in the top-right clearing, clear of the reading column and the header,
+        fading out toward the horizon so it reads as sky, not a sticker. */}
+    <g filter={`url(#${id}-arc-soft)`} fill="none" opacity=".3" mask={`url(#${id}-arc-mask)`}>
+      {bands.map((color, i) => (
+        <path key={color} d="M745 230 A 85 85 0 0 1 915 230" stroke={color} strokeWidth="4" transform={`translate(0 ${i * 4.5})`} />
+      ))}
+    </g>
+  </svg>
+}
+
 function AfterRainScene({ preview = false }: { preview?: boolean }) {
   return <div aria-hidden className={`theme-scene ${preview ? 'theme-preview ' : ''}after-rain-scene`} style={{ background: SCENE_SURFACES.rainbow }}>
-    <ClearingClouds /><div className="after-rain-rays" /><div className="after-rain-daylight" />
+    <ClearingClouds /><RainbowArc /><div className="after-rain-rays" /><div className="after-rain-daylight" />
   </div>
 }
 
